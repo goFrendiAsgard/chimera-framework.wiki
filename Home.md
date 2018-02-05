@@ -1,7 +1,7 @@
 <h1 align="center">Chimera-Framework</h1>
 
 <div align="center">
-  <img src="https://github.com/goFrendiAsgard/chimera-framework/master/logo.png" />
+  <img src="https://raw.githubusercontent.com/goFrendiAsgard/chimera-framework/master/logo.png" />
 </div>
 <br />
 <div align="center">
