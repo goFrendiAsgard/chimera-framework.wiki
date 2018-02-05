@@ -1,5 +1,3 @@
-# CHIML-script
-
 `CHIML` is a superset of [YAML](http://yaml.org/). So, any valid `YAML` is also a valid `CHIML`. And as `YAML` itself is a superset of [JSON](http://json.org/), any valid `JSON` is also a valid `CHIML`
 
 The only thing that make `CHIML` diferent from `YAML` is you are allowed to write any string after block delimiter (`|` and `>`). Under the hood, this `|someString` will be translated into `"someString"`. If the string contains `"`, it is going to be automatically escaped, so you don't need to worry about it.
