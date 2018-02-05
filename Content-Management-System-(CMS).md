@@ -1,5 +1,3 @@
-# Content Management System (CMS)
-
 CMS is a web application like `wordpress`, `drupal`, or `joomla`. It support digital content creation and modification. As well as multiple user in a collaborative environment. See [this reference](https://en.wikipedia.org/wiki/Content_management_system) for a more detail information about CMS
 
 By using Chimera-Framework you can build your own CMS easily. What you need to do is just invoking
