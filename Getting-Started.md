@@ -7,7 +7,7 @@ Several example are presented
 
 ## Stand-Alone-Computing
 
-__NOTE:__ The source code used in this examples is available [here](../tree/master/example/stand-alone/)
+__NOTE:__ The source code used in this examples is available [here](https://github.com/goFrendiAsgard/chimera-framework/tree/master/example/stand-alone/)
 
 Given `y = f(x) = integrate(2*x)` and `x = {-2, -1, 0, 1, 2, 3}`, A client ask you to make a program to calculate:
 
@@ -211,7 +211,7 @@ parallel:
 
 Chimera-Framework also provide some built-in Javascript functions under `$` namespace. `$.util.getInspectedObject` for example, will inspect and object and return a human-readable string representing the object.
 
-The complete semantic of CHIML script is provided [here](doc/chiml.md)
+The complete semantic of CHIML script is provided [here](CHIML)
 
 ### The Data Flow
 
@@ -249,7 +249,7 @@ Notice that `$.loadJs` will load a function defined in Node.Js Module, so that i
 
 ## Distributed-Computing
 
-__NOTE:__ The source code used in this examples is available [here](../tree/master/example/distributed/)
+__NOTE:__ The source code used in this examples is available [here](https://github.com/goFrendiAsgard/chimera-framework/tree/master/distributed/)
 
 So, your stand-alone program is working perfectly now. However, you have to do the same thing using a low-spec mini-computer. You have try to run your CHIML script in this mini-computer, but it takes 15 minutes to do the calculation.
 
@@ -312,7 +312,7 @@ Our `remote-calculate.chiml` in the previous case, can be visualized as follow:
 
 ## Web App
 
-__NOTE:__ The source code used in this examples is available [here](../tree/master/example/web/)
+__NOTE:__ The source code used in this examples is available [here](https://github.com/goFrendiAsgard/chimera-framework/tree/master/web/)
 
 Although CLI Application can be useful in a lot of cases, some people might be intimidated by it's interface. They prefer to click and tap on the screen rather than type some alien words in the terminal. In this case, creating a web application can be an interesting solution.
 

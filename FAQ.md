@@ -19,7 +19,7 @@ This is true for simple processes (e.g: something like `cat | more`). However, o
 
 Chimera-Framework solve this by let you compose your components in a very readable format
 
-## Why do we need Chimera-Framework if we can write a simple Javascript invoking `childProcess` in order to run a CLI command?
+## Can't we just write Javascript program invoking `childProcess` in order to run a CLI command?
 
 Chimera-Framework is more than just run a CLI commands or another Node modules. CHIML language provide a similar form to handle callback, normal function, and CLI command:
 
@@ -33,9 +33,9 @@ do:
 
 Thus, you don't need to change all your legacy script into `Promise object`, and you can escape `callback hell`
 
-## Is Chimera-Framework slower than UNIX Pipe? Why? 
+## How fast is Chimera-Framework compared to UNIX Pipe 
 
-Yes, surely Chimera-Framework run on top of CLI. It doesn't make sense that it is faster than UNIX Pipe mechanism itself
+Obviously, Chimera-Framework is slower.
 
 This is a time test for running a single Python program:
 ```
@@ -69,7 +69,7 @@ sys     0m0.068s
 
 The difference was around 200 ms. This is quite significant for critical purpose processes. Chimera-Framework uses `safeEval` and `require` mechanism. Both are badly impact the performance in trade of flexibility.
 
-# 200 ms difference is huge in web application. Is it still worth to build a web application by using Chimera-Framework?
+# Is it worth to build a web application by using Chimera-Framework considering it's performance?
 
 Web application executed once and will always available in the memory. Thus, the performance for each request won't be affected.
 
