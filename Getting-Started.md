@@ -1,4 +1,4 @@
-Several example are presented
+Several examples are presented here:
 
 * [Stand alone computing](#stand-alone-computing)
 * [Distributed computing](#distributed-computing)
@@ -19,7 +19,7 @@ The user should be able to change the value of `x` and `f(x)` as needed.
 
 Suppose you are a `Node.Js` developer, and you mainly work with Javascript. You know how to do most thing in `Javascript`, but you can't find any `npm` package that can solve `integral` problem as good as [Sympy](http://www.sympy.org/en/index.html) which is a `Python` package.
 
-You can learn `Python` in a day or two, but the deadline is tomorrow and you don't want to waste your time learning a new programming language *(__PS:__ This is just a simple use-case, in real life, I love `Python` and I will recommend you to try this awesome language, especially if you do a lot of machine-learning thing)*
+You can learn `Python` in a day or two, but the deadline is tomorrow and you don't want to waste your time learning a new programming language.
 
 Your program should contains at least two inputs:
 * `statement`: a string containing the mathematical formula of `f(x)`.
@@ -60,7 +60,7 @@ gofrendi@minastirith:~$ python function.py "integrate(2*x)" "[-2,-1,0,1,2,3]"
 [4, 1, 0, 1, 4, 9]
 ```
 
-And wow, it works. You don't really know how, but it works and it makes you happy :). *(__PS:__ Don't feel bad if you don't understand how the code works, I'm a computer engineering teacher, and I don't know how sympy exactly works. For now it's just magical, let's inspect it later)*
+And wow, it works. You probably don't really know how, but it works and it makes you happy :).
 
 ### Second Problem: calculate mean
 
