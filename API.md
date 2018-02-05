@@ -1,5 +1,3 @@
-# API
-
 Chimera-Framework has several API. The API are accessible from any Node.Js programs. To use the API, you need to add this to your Node.Js application:
 
 ```javascript
