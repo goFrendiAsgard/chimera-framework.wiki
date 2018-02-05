@@ -9,78 +9,90 @@ chimera-init-cms <your-project-name>
 
 To create your own CMS, you need to do the following steps
 * Ensure every pre-requisites has been already installed in your computer:
-  - Node.Js
-  - npm
-  - MongoDb
-* Create the boilerplate by invoking `chimera-init-cms <your-project-name>` in your terminal
+
+  - [Node.Js](https://nodejs.org/en/)
+  - [npm](https://www.npmjs.com)
+  - [MongoDb](https://www.mongodb.com/)
+  - [Chimera-Framework](https://npmjs.com/chimera-framework)
+
+  if you are using ubuntu or other debian based linux distribution, you can run the following commands in order to get everything installed
+
+  ```bash
+  sudo apt-get install nodejs npm nodejs-legacy mongodb
+  sudo npm install --global chimera-framework
+  ```
+
+* Create the boilerplate by invoking `chimera-init-cms <your-project-name>` in your terminal. If everything works, you will see these output in the terminal:
+
+  ```
+  gofrendi@asgard:~$ chimera-init-cms test
+  Mongodb Url (mongodb://localhost/test):
+  [INFO] Read chimera-framework's package.json...
+  [INFO] Done...
+  [INFO] Copying directory...
+  [INFO] Done...
+  [INFO] Creating project's package.json...
+  [INFO] Done...
+  [INFO] Creating webConfig.default.js...
+  [INFO] Done...
+  [INFO] Creating webConfig.js...
+  [INFO] Done...
+  [INFO] Performing npm install...
+  [INFO] Done...
+  # Chimera Web Application
+
+  ## Prerequisites
+  Before run the application, you need to make sure you have following softwares installed in your computer:
+  * Node.Js
+  * npm
+  * Mongodb
+
+  ## TODO
+  * Run migration by invoking `npm run-script migrate`
+  * Start the server by invoking `npm start`
+
+  # Quick Reference
+
+  ## Run Migration
+  * Invoke `npm run-script migrate up` or `npm run-script migrate` to upgrade
+  * Invoke `npm run-script migrate down` to downgrade
+  * Invoke `npm run-script migrate up [version]` to upgrade to certain `[version]`
+  * Invoke `npm run-script migrate down [version]` to downgrade to certain `[version]`
+
+  ## Run Server
+  * Invoke `npm start`
+  * Or invoke `node index.js`
+
+  ## Testing
+  * Run migration (`npm run-script migrate up`)
+  * When prompted for superAdmin's username and password, please type `admin` and `admin`
+  * Run the test (`npm test`)
+  ```
+
 * Change current directory to `<your-project-name>` by invoking `cd <your-project-name>`
-* Run migration by invoking `npm run-script migrate`
+* Run migration by invoking `npm run-script migrate`. If everything works well you will see this in the terminal
+  ```
+  gofrendi@asgard:~$ cd test
+  gofrendi@asgard:~/test$ npm run-script migrate
 
-If everything works correctly, you will see this output in your terminal (The process might take a while)
+  > test@0.0.0 migrate /home/gofrendi/test
+  > node migrate.js
 
-```
-gofrendi@asgard:~$ chimera-init-cms test
-Mongodb Url (mongodb://localhost/test):
-[INFO] Read chimera-framework's package.json...
-[INFO] Done...
-[INFO] Copying directory...
-[INFO] Done...
-[INFO] Creating project's package.json...
-[INFO] Done...
-[INFO] Creating webConfig.default.js...
-[INFO] Done...
-[INFO] Creating webConfig.js...
-[INFO] Done...
-[INFO] Performing npm install...
-[INFO] Done...
-# Chimera Web Application
+  SuperAdmin username:  admin
+  SuperAdmin email:  admin@admin.com
+  SuperAdmin password:  admin
+  [INFO] Migration succeed
+  * 0 up
+  * 0.001-insert-user up
+  * 0.002-basic-routes up
+  * 0.003-default-configs up
+  * 0.004-default-groups up
+  * 0.005-additional-inputs-and-presentations up
+  * 0.006-show-case-noble-phantasm up
+  * 0.007-show-case-servant up
+  gofrendi@asgard:~/test$
+  ```
 
-## Prerequisites
-Before run the application, you need to make sure you have following softwares installed in your computer:
-* Node.Js
-* npm
-* Mongodb
-
-## TODO
-* Run migration by invoking `npm run-script migrate`
-* Start the server by invoking `npm start`
-
-# Quick Reference
-
-## Run Migration
-* Invoke `npm run-script migrate up` or `npm run-script migrate` to upgrade
-* Invoke `npm run-script migrate down` to downgrade
-* Invoke `npm run-script migrate up [version]` to upgrade to certain `[version]`
-* Invoke `npm run-script migrate down [version]` to downgrade to certain `[version]`
-
-## Run Server
-* Invoke `npm start`
-* Or invoke `node index.js`
-
-## Testing
-* Run migration (`npm run-script migrate up`)
-* When prompted for superAdmin's username and password, please type `admin` and `admin`
-* Run the test (`npm test`)
-gofrendi@asgard:~$ cd test
-gofrendi@asgard:~/test$ npm run-script migrate
-
-> test@0.0.0 migrate /home/gofrendi/test
-> node migrate.js
-
-SuperAdmin username:  admin
-SuperAdmin email:  admin@admin.com
-SuperAdmin password:  admin
-[INFO] Migration succeed
-* 0 up
-* 0.001-insert-user up
-* 0.002-basic-routes up
-* 0.003-default-configs up
-* 0.004-default-groups up
-* 0.005-additional-inputs-and-presentations up
-* 0.006-show-case-noble-phantasm up
-* 0.007-show-case-servant up
-gofrendi@asgard:~/test$
-```
 # Start the server
 
 After the CMS ready, you can start the server by invoking `npm start` in the terminal
@@ -159,12 +171,12 @@ Some configurations that you probably like to fiddle up are:
 * __bootstrapNavClass__
 
   Custom `CSS` class for the top menu. The possible values are:
-  - *navbar-default (default)*
-  - *navbar-default navbar-static-top (default static)*
-  - *navbar-default navbar-fixed-top (default fixed)*
-  - *navbar-inverse (inverse)*
-  - *navbar-inverse navbar-static-top (inverse static)*
-  - *navbar-inverse navbar-fixed-top (inverse fixed)*
+  - navbar-default *(default)*
+  - navbar-default navbar-static-top *(default static)*
+  - navbar-default navbar-fixed-top *(default fixed)*
+  - navbar-inverse *(inverse)*
+  - navbar-inverse navbar-static-top *(inverse static)*
+  - navbar-inverse navbar-fixed-top *(inverse fixed)*
 
   Bootstrap navigation classes consists of two parts.
 
