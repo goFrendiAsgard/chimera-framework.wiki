@@ -18,7 +18,7 @@ To create your own CMS, you need to do the following steps
   if you are using ubuntu or other debian based linux distribution, you can run the following commands in order to get everything installed
 
   ```bash
-  sudo apt-get install nodejs npm nodejs-legacy mongodb
+  sudo apt-get install nodejs npm mongodb
   sudo npm install --global chimera-framework
   ```
 
