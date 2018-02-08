@@ -103,45 +103,72 @@ The default port will be `3000`. Thus you can access the CMS by openning your br
 
 The structure of the CMS is as follow:
 ```
-chains/ # This directory contains several `CHIML scripts` used by the CMS
-  cck/  # Special CHIML script to run CCK
-  cck.init.js # Every other CHIML script, including login etc
-  ...
-migrations/ # This directory contains the migration scripts.
-  0.chiml
-  ...
-public/ # The public directory. Contains css, javascript, uploaded resources, and favicon
-  css/
-  js/
-  uploads/
-  favicon.ico
-views/ # This directory contains the `ejs templates`
-  cck/ # Special `ejs templates` used by CCK, either to render inputs and field presentation
-    inputs/
-      checkBoxes.ejs
-      ...
-    presentations/
-      codeText.ejs
-      ...
-    default.deleteAction.ejs
-    ...
-  partials/ # Special `ejs templates`, will be shown in every page, depend on the configurations
-    default.htmlHeader.ejs
-    ...
-  default.error.ejs
-  default.layout.ejs
-  default.login-page.ejs
-  ...
-cck.js      # CCK helper
-helper.js   # common helper
-index.js    # application start point
-migrate.js  # migration script
-package.json
-README.md
-test-web.json  # newman test
-test.js        # API test
-webConfig.default.js # default configuration
-webConfig.js         # custom configuration
+test
+├── cck.js                          # cck helper file
+├── chains                          # chains directory
+│   ├── cck                         # cck-specific chains directory
+│   │   ├── core.deleteAction.js
+│   │   ├── core.delete.js
+│   │   ├── ...
+│   │   └── lib.processor.js
+│   ├── cck.init.js
+│   ├── config.afterSelect.js
+│   ├── core.hook.afterRequest.js
+│   ├── ... 
+│   └── user.init.js
+├── helper.js                       # common helper file
+├── index.js                        # CMS start-point file
+├── migrate.js                      # migration tool
+├── migrations                      # migration directory
+│   ├── 0.001-insert-user.chiml
+│   ├── 0.002-basic-routes.chiml
+│   ├── ...
+│   └── 0.chiml
+├── package.json
+├── public                          # static resources directory
+│   ├── css
+│   │   ├── style.css
+│   │   └── themes
+│   │       ├── cerulean.min.css
+│   │       ├── cosmo.min.css
+│   │       ├── ...
+│   │       └── yeti.min.css
+│   ├── favicon.ico
+│   ├── js
+│   │   └── cck-form.js
+│   └── uploads
+│       ├── 1517487760495saber.jpg
+│       ├── 1517487885770lancer.jpg
+│       ├── ...
+│       └── 1517534859811gaebolg.png
+├── README.md
+├── test.js                         # CMS test tool
+├── test-web.json                   # postman-imported tests
+├── views                           # views directory
+│   ├── cck                         # cck-specific views directory
+│   │   ├── default.deleteAction.ejs
+│   │   ├── default.insertAction.ejs
+│   │   ├── ...
+│   │   ├── inputs
+│   │   │   ├── cckField.ejs
+│   │   │   ├── checkBoxes.ejs
+│   │   │   ├── ...
+│   │   │   └── url.ejs
+│   │   └── presentations
+│   │       ├── codeText.ejs
+│   │       ├── file.ejs
+│   │       ├── ...
+│   │       └── trimmedText.ejs
+│   ├── default.error.ejs
+│   ├── default.layout.ejs
+│   ├── ...
+│   └── partials                    # layout-partial views directory
+│       ├── default.htmlHeader.ejs
+│       ├── default.largeBanner.ejs
+│       ├── ...
+│       └── default.smallFooter.ejs
+├── webConfig.js                    # your custom configuration file
+└── webConfig.default.js            # default configuration
 ```
 
 You are free to add any custom views, css, javascripts, or even templates. But please make sure to not touch the existing ones.
@@ -197,49 +224,6 @@ Some configurations that you probably like to fiddle up are:
       "caption": "Home",
       "groups": [],
       "url": "/"
-    },
-    {
-      "caption": "Settings",
-      "groups": [
-        "superAdmin"
-      ],
-      "children": [
-        {
-          "caption": "Routes",
-          "groups": [
-            "superAdmin"
-          ],
-          "url": "/data/routes"
-        },
-        {
-          "caption": "Groups",
-          "groups": [
-            "superAdmin"
-          ],
-          "url": "/data/groups"
-        },
-        {
-          "caption": "Users",
-          "groups": [
-            "superAdmin"
-          ],
-          "url": "/data/users"
-        },
-        {
-          "caption": "Configurations",
-          "groups": [
-            "superAdmin"
-          ],
-          "url": "/data/configs"
-        },
-        {
-          "caption": "Content Construction Kit",
-          "groups": [
-            "superAdmin"
-          ],
-          "url": "/data/cck"
-        }
-      ]
     },
     {
       "caption": "Show Case",
