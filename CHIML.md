@@ -67,3 +67,58 @@ There are some default variables in every CHIML script:
 Every `chain` has some keys including `ins`, `out`, `if`, `do`, and `while`. The control flow of a `chain` is as follow:
 
 ![control](img/control.png)
+
+## Examples
+
+### Run Single Command
+
+```yaml
+# filename: cal.chiml
+# example: chimera cal.chiml
+cal
+```
+
+## Run Single Command with Input Parameters
+
+```yaml
+# filename: cal.chiml
+# example: chimera cal.chiml 3 2018
+ins: month, year
+do: cal
+```
+
+or
+
+```yaml
+# filename: cal.chiml
+# example: chimera cal.chiml 3 2018
+do: |(month, year) -> cal
+```
+
+## Run Multiple Commands
+
+```yaml
+# filename: cowsay-cal.chiml
+# example: chimera cowsay-cal.chiml 3 2018
+ins: month, year
+out: output
+do:
+  - |(month, year) -> cal -> calendar
+  - |(calendar) -> cowsay -> output
+```
+
+## Run Javascript Function
+
+```yaml
+# filename: add.chiml
+# example: chimera add.chiml 4 5
+do: |(num1, num2) -> {(a, b) => {return a+b}} -> result
+```
+
+## Run Javascript Function with Callback
+
+```yaml
+# filename: add.chiml
+# example: chimera add.chiml 4 5
+do: |(num1, num2) -> [(a, b, callback) => {callback(null, a+b)}] -> result
+```

@@ -352,62 +352,6 @@ A route consists of several properties:
 
   Groups of users that are authorized to access the page.
 
-## More about Chain
-
-A Route chain can be a `CHIML script` (written directly in the text area), or the physical location of either `CHIML` or `Javascript` file acting as `chain`.
-
-Writing the `chain` in `Javascript` will make the chain run faster. However whenever you modify the `chain`, you need to reload the server.
-
-On the other hand, writing the chain in `CHIML script` make the chain more flexible and arguably more readable. But it is going to be a bit slower.
-
-* __state__
-  
-  A `state` contains of several keys like `request` and `config`. Below is the complete structure of a state:
-
-  - __config__: An `object` represent CMS configuration
-  - __request__: An `object` represent request from the client
-    - __auth__: An `object` represent authentication state
-      - __username__: Current user's username
-      - __email__: Current user's email
-      - __groups__: An `array` represent current user's groups
-      - __id__: Current user's id
-      - __iat__: iat
-      - __exp__: expired time
-    - __baseUrl__: Base URL
-    - __hostname__: Hostname
-    - __method__: HTTP method (`get`, `post`, `put`, etc)
-    - __protocol__: HTTP protocol (`http` or `https`)
-    - __url__: URL, relative to Base Url
-    - __query__: An `object` represent the data sent by using `get` method. In PHP, this property is equal to `$_GET`
-    - __body__: An `object` represent the data sent by using methods other than `get`. In PHP, this property is roughly equal to `$_POST`
-    - __cookies__: An `object` represent cookies sent by the client. In PHP, this is equal to `$_COOKIES`
-    - __files__: An `objet` represent files sent by the client. In PHP, this property is roughly equal to `$_FILES`
-    - __params__: An `object` represent the URL parameters. For example if you have `/blog/:date/:title` as route url, you will have `state.request.params.date` and `state.request.params.title` respectively.
-    - __session__: An `object` represent the session data of the connection. This is equal to `$_SESSION` in PHP.
-  - __response__: A `string` or an `object` represent the temporary response sent to the client.
-    - __data__: An `object` sent to the view to be rendered. If the view is not defined (either as part of the `response` or defined independently in the route), a JSON representation of the `response.data` will be sent.
-    - __view__: A `string`, the `view` template
-    - __session__: An `object`, represent the new `session` data
-    - __cookies__: An `object`, represent the new `cookies` data
-    - __status__: HTML status. Typically will be `200` for normal request. If greater or equal to `400`, it will yield an error response.
-    - __errorMessage__: A `string`, the error message
-  - __matchedRoute__: The matching `route`
-    - __route__
-    - __method__
-    - __chain__
-    - __groups__
-    - __view__
-
-* __response__
-  
-  `response` can be an object (as defined in `state`) or can be a `string`. 
-  
-  If the `response` is a string, it will be sent directly to the client.
-
-  If the `response` is an object, it will be rendered in the corresponding `view` template.
-
-  However, if the `view` template is not defined, A JSON representative of `response.data` will be returned.
-
 ## Route Examples
 
 ### Hello world
@@ -482,6 +426,72 @@ You can set your route as follow:
   ```
 
 You can access the page by typing `http://localhost:3000/test?dir=.&year=2018` in your address bar
+
+## More about Chain
+
+A Route chain can be a `CHIML script` (written directly in the text area), or the physical location of either `CHIML` or `Javascript` file acting as `chain`.
+
+Brief example of `CHIML script` can be found [here](Getting-Started.md#CHIML-Script), while the detail specification can be found [here](CHIML.md)
+
+Writing the `chain` in `Javascript` will make the chain run faster. However whenever you modify the `chain`, you need to reload the server. On the other hand, writing the chain in `CHIML script` make the chain more flexible and arguably more readable. But it is going to be a bit slower.
+
+Your `Javascript chain` should export a function with three parameters, `inputs`, `vars`, and `callback`. Below is a simple `Javascript chain` example:
+
+```Javascript
+Modules.export = (ins, vars, callback) => {
+  let state = ins[0]
+  let name = state.request.query['name']
+  callback(null, 'hello ' + name)
+}
+```
+
+* __state__
+  
+  A `state` contains of several keys like `request` and `config`. Below is the complete structure of a state:
+
+  - __config__: An `object` represent CMS configuration
+  - __request__: An `object` represent request from the client
+    - __auth__: An `object` represent authentication state
+      - __username__: Current user's username
+      - __email__: Current user's email
+      - __groups__: An `array` represent current user's groups
+      - __id__: Current user's id
+      - __iat__: iat
+      - __exp__: expired time
+    - __baseUrl__: Base URL
+    - __hostname__: Hostname
+    - __method__: HTTP method (`get`, `post`, `put`, etc)
+    - __protocol__: HTTP protocol (`http` or `https`)
+    - __url__: URL, relative to Base Url
+    - __query__: An `object` represent the data sent by using `get` method. In PHP, this property is equal to `$_GET`
+    - __body__: An `object` represent the data sent by using methods other than `get`. In PHP, this property is roughly equal to `$_POST`
+    - __cookies__: An `object` represent cookies sent by the client. In PHP, this is equal to `$_COOKIES`
+    - __files__: An `objet` represent files sent by the client. In PHP, this property is roughly equal to `$_FILES`
+    - __params__: An `object` represent the URL parameters. For example if you have `/blog/:date/:title` as route url, you will have `state.request.params.date` and `state.request.params.title` respectively.
+    - __session__: An `object` represent the session data of the connection. This is equal to `$_SESSION` in PHP.
+  - __response__: A `string` or an `object` represent the temporary response sent to the client.
+    - __data__: An `object` sent to the view to be rendered. If the view is not defined (either as part of the `response` or defined independently in the route), a JSON representation of the `response.data` will be sent.
+    - __view__: A `string`, the `view` template
+    - __session__: An `object`, represent the new `session` data
+    - __cookies__: An `object`, represent the new `cookies` data
+    - __status__: HTML status. Typically will be `200` for normal request. If greater or equal to `400`, it will yield an error response.
+    - __errorMessage__: A `string`, the error message
+  - __matchedRoute__: The matching `route`
+    - __route__: Express route pattern
+    - __method__: HTTP method
+    - __chain__: Chain of the route
+    - __groups__: Authorized groups to access the route
+    - __view__: Ejs template
+
+* __response__
+  
+  `response` can be an object (as defined in `state`) or can be a `string`. 
+  
+  If the `response` is a string, it will be sent directly to the client.
+
+  If the `response` is an object, it will be rendered in the corresponding `view` template.
+
+  However, if the `view` template is not defined, A JSON representative of `response.data` will be returned.
 
 # CCK
 
@@ -604,3 +614,13 @@ A CCK Entity has several properties:
 * __Before Delete Chain__: Before delete chain
 * __After Delete Chain__: After delete chain
 * __Delete Action View__: Delete action view
+
+# Plugin
+
+Simple plugin example can be found on `simpleplugin` folder in your CMS directory.
+
+You can copy the folder and modify `package.json` as necessary.
+
+Basically, a plugin is a collection of localized migrations. You can put any necessary migrations in `migrations` folder. Make sure the name of your migration file is unique.
+
+For more information, please read `README.md`.

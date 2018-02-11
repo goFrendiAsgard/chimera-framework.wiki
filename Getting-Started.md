@@ -329,22 +329,23 @@ Now, let's convert your previous `CHIML` workflow into a web application. We wan
 First of all, you need to create the directory structure
 
 ```bash
-▾ chains/
-  ▾ components/
-      function.py
-      mean.js
-    calculate.chiml
-    form.chiml
-    hook-startup.chiml
-▾ public/
-  ▾ css/
-      style.css
-    favicon.ico
-▾ views/
-    error.ejs
-    form.ejs
-    result.ejs
-  index.js
+web
+├── chains
+│   ├── calculate.chiml
+│   ├── components
+│   │   ├── function.py
+│   │   └── mean.js
+│   ├── form.chiml
+│   └── hook-startup.chiml
+├── index.js
+├── public
+│   ├── css
+│   │   └── style.css
+│   └── favicon.ico
+└── views
+    ├── error.ejs
+    ├── form.ejs
+    └── result.ejs
 ```
 
 In your Chimera-Web-App, `index.js` will act as your entry point. The content of `index.js` is as follow:
