@@ -617,10 +617,8 @@ A CCK Entity has several properties:
 
 # Plugin
 
-Simple plugin example can be found on `simpleplugin` folder in your CMS directory.
+Simple plugin example can be found on [this repository](https://github.com/goFrendiAsgard/simpleplugin).
 
 You can copy the folder and modify `package.json` as necessary.
 
-Basically, a plugin is a collection of localized migrations. You can put any necessary migrations in `migrations` folder. Make sure the name of your migration file is unique.
-
-For more information, please read `README.md`.
+Basically, a plugin is a collection of localized migrations, chains, views, and public assets. You can put any necessary migrations in `migrations` folder. Make sure the name of your migration file is unique.
