@@ -25,11 +25,12 @@ To create your own CMS, you need to do the following steps
 * Create the boilerplate by invoking `chimera-init-cms <your-project-name>` in your terminal. If everything works, you will see these output in the terminal:
 
   ```
-  gofrendi@asgard:~$ chimera-init-cms test
-  Mongodb Url (mongodb://localhost/test):
+  gofrendi@asgard:~$ chimera-init-cms myApp
+  Mongodb Url (mongodb://localhost/myApp): 
   [INFO] Read chimera-framework's package.json...
   [INFO] Done...
-  [INFO] Copying directory...
+  [INFO] Clone CMS...
+  Cloning into 'myApp'...
   [INFO] Done...
   [INFO] Creating project's package.json...
   [INFO] Done...
@@ -38,46 +39,14 @@ To create your own CMS, you need to do the following steps
   [INFO] Creating webConfig.js...
   [INFO] Done...
   [INFO] Performing npm install...
+  npm WARN deprecated node-uuid@1.4.8: Use uuid module instead
+  npm WARN excluding symbolic link test/node_modules/uws/build/Release/uws.node -> /home/gofrendi/myApp/node_modules/.staging/chimera-framework-21728678/chimera-framework/test/node_modules/uws/build/Release/obj.target/uws.node
+  npm WARN prefer global 8fold-marked@0.3.9 should be installed with -g
+  npm WARN optional Skipping failed optional dependency /chokidar/fsevents:
+  npm WARN notsup Not compatible with your operating system or architecture: fsevents@1.1.3
+  npm WARN myApp@0.0.0 No repository field.
   [INFO] Done...
-  # Chimera Web Application
-
-  ## Prerequisites
-  Before run the application, you need to make sure you have following softwares installed in your computer:
-  * Node.Js
-  * npm
-  * Mongodb
-
-  ## TODO
-  * Run migration by invoking `npm run-script migrate`
-  * Start the server by invoking `npm start`
-
-  # Quick Reference
-
-  ## Run Migration
-  * Invoke `npm run-script migrate up` or `npm run-script migrate` to upgrade
-  * Invoke `npm run-script migrate down` to downgrade
-  * Invoke `npm run-script migrate up [version]` to upgrade to certain `[version]`
-  * Invoke `npm run-script migrate down [version]` to downgrade to certain `[version]`
-
-  ## Run Server
-  * Invoke `npm start`
-  * Or invoke `node index.js`
-
-  ## Testing
-  * Run migration (`npm run-script migrate up`)
-  * When prompted for superAdmin's username and password, please type `admin` and `admin`
-  * Run the test (`npm test`)
-  ```
-
-* Change current directory to `<your-project-name>` by invoking `cd <your-project-name>`
-* Run migration by invoking `npm run-script migrate`. If everything works well you will see this in the terminal
-  ```
-  gofrendi@asgard:~$ cd test
-  gofrendi@asgard:~/test$ npm run-script migrate
-
-  > test@0.0.0 migrate /home/gofrendi/test
-  > node migrate.js
-
+  [INFO] Performing migration...
   SuperAdmin username:  admin
   SuperAdmin email:  admin@admin.com
   SuperAdmin password:  admin
@@ -87,7 +56,8 @@ To create your own CMS, you need to do the following steps
   * 0.002-default-routes up
   * 0.003-default-configs up
   * 0.004-default-groups up
-  gofrendi@asgard:~/test$
+  Complete...
+  gofrendi@asgard:~$ 
   ```
 
 # Start the server
