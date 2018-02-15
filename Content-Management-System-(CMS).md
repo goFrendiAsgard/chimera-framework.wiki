@@ -82,14 +82,11 @@ To create your own CMS, you need to do the following steps
   SuperAdmin email:  admin@admin.com
   SuperAdmin password:  admin
   [INFO] Migration succeed
-  * 0 up
+  * 0.000-cck up
   * 0.001-insert-user up
-  * 0.002-basic-routes up
+  * 0.002-default-routes up
   * 0.003-default-configs up
   * 0.004-default-groups up
-  * 0.005-additional-inputs-and-presentations up
-  * 0.006-show-case-noble-phantasm up
-  * 0.007-show-case-servant up
   gofrendi@asgard:~/test$
   ```
 
