@@ -189,21 +189,21 @@ Some configurations that you probably like to fiddle up are:
   [
     {
       "caption": "Home",
-      "groups": ['loggedIn', 'loggedOut'],
+      "groups": ["loggedIn", "loggedOut"],
       "url": "/"
     },
     {
       "caption": "Show Case",
-      "groups": ['loggedIn', 'loggedOut'],
+      "groups": ["loggedIn", "loggedOut"],
       "children": [
         {
           "caption": "Noble Phantasm",
-          "groups": ['loggedIn', 'loggedOut'],
+          "groups": ["loggedIn", "loggedOut"],
           "url": "/data/hogu"
         },
         {
           "caption": "Servants",
-          "groups": ['loggedIn', 'loggedOut'],
+          "groups": ["loggedIn", "loggedOut"],
           "url": "/data/servants"
         }
       ]
