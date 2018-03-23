@@ -68,6 +68,7 @@ Chimera-Framework can be used for
 * [Stand alone computing](https://github.com/goFrendiAsgard/chimera-framework/wiki/Getting-Started#stand-alone-computing)
 * [Distributed computing](https://github.com/goFrendiAsgard/chimera-framework/wiki/Getting-Started#distributed-computing)
 * [Creating simple web application](https://github.com/goFrendiAsgard/chimera-framework/wiki/Getting-Started#web-app)
+* [Content Management System (CMS)](https://github.com/goFrendiAsgard/chimera-framework/wiki/Content-Management-System-(CMS))
 
 In order to use Chimera-Framework, you need to write a `CHIML script`. CHIML is a simple superset of YAML. The sepecification of CHIML script is presented [here](https://github.com/goFrendiAsgard/chimera-framework/wiki/CHIML)
 
@@ -96,3 +97,6 @@ More information about CMS features can be found [here](https://github.com/goFre
 # FAQ (Frequently Asked Question)
 
 Have some questions?  Open an [issue](https://github.com/goFrendiAsgard/chimera-framework/issues) or click the [FAQ](https://github.com/goFrendiAsgard/chimera-framework/wiki/FAQ).
+
+# Citation
+If you publish any article related to Chimera-Framework, please cite our paper on [http://ieeexplore.ieee.org/document/8320654/](http://ieeexplore.ieee.org/document/8320654/)
