@@ -57,7 +57,10 @@ You can use [CHIML](https://github.com/goFrendiAsgard/chimera-framework/wiki/CHI
 
 # Testing
 
-To perform the test, you can invoke `npm test`. A `g++` compiler is required for some test-cases.
+* Install mocha and chain by invoking `npm install mocha chai`
+* Install g++ by invoking `apt-get install g++`
+* Install mongodb by invoking `apt-get install mongodb` and run the service by infoking `sudo service mongodb start`
+* Perform `npm test`
 
 # Getting Started
 
