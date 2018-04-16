@@ -94,6 +94,8 @@ Below are the list of available API
       
       A middleware can be an `express` middleware function or an object which it's key is the `url` and it's value is `express` middleware function
 
+    - `createServer (app)`
+    - `createWebSocket (server)`
     - `isRouteMatch (route, urlPath)`
     - `getRouteMatches (route, urlPath)`
     - `getParametersAsObject (route, urlPath)`
