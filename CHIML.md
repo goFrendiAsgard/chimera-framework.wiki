@@ -4,54 +4,120 @@ The only thing that make `CHIML` diferent from `YAML` is you are allowed to writ
 
 The `CHIML-script` should contain a single `rootChain`.
 
-## CHIML-script Semantic (in JSON)
+## Semantic (Backus Naur Form)
 
-The semantic of a `CHIML-script` is as follow:
+```
+<program> ::= <completeVars>
+              <completeVerbose>
+              <command>
 
-* *rootChain*
-    - **{ins:** *ins* **, out:** *out* **, vars:** *vars* **, verbose:** *verbosity* **, if:** *condition*, **do:** *command* **, **while:** *condition* **}**
-    - **{ins:** *ins* **, out:** *out* **, vars:** *vars* **, verbose:** *verbosity* **, if:** *condition*, **parallel:** *command* **, **while:** *condition* **}**
-    - *chain*
-* *chain*
-    - **{ins:** *ins* **, out:** *out* **, if:** *condition* **, do:** *command* **, while:** *condition* **}**
-    - **{ins:** *ins* **, out:** *out* **, if:** *condition* **, parallel:** *command* **, while:** *condition* **}**
-    - **"(** *ins* **)->** *singleCommand* **->** *out* **"**
-    - **"** *singleCommand* **->** *out* **"**
-    - **"** *ins* **-->** *out* **"**
-    - **"** *out* **<-** *singleCommand* **<- (** *ins* **)"**
-    - **"** *out* **<-** *singleCOmmand* **"**
-    - **"** *out* **<-- (** *ins* **)"**
-* *ins*
-    - *variableList*
-* *out*
-    - *variableName*
-* *variableList*
-    - **[]**
-    - **[** *variables* **]**
-    - **"** *variables* **"**
-* *variables*
-    - *variableName*
-    - *variableName* **,** *variables*
-* *command*
-    - *singleCommand*
-    - *commandList*
-* *singleCommand*
-    - *cliCommand*
-    - *jsArrowFunction*
-    - **"{** *jsFunction* **}"**
-    - **"[** *jsFunctionWithCallback* **]"**
-    - **"<** *jsPromise* **>"**
-* *commandList*
-    - **[** *command* **]**
-    - **[** *command*, *commandList* **]**
-* ***condition***: Javascript statement returning `true` or `false`
-* ***variableName***: Valid Javascript variable name
-* ***verbosity***: Integer number, `0`, `1`, `2`, `3`, or `4`
-* ***cliCommand***: Any valid CLI Command (e.g: `ls`, `python someProgram.py`, `node someProgram.py`, etc)
-* ***jsArrowFunction***: Javascript [arrow function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
-* ***jsFunction***: Javascript function returning a value
-* ***jsFunctionWithCallback***: Javascript function that has `error-first-callback` (i.e: `function (error, value) {/*...*/}`) as it's last parameter.
-* ***jsPromise***: Javascript promise
+<command> ::= <completeIns>
+              <completeOut>
+              <completeIf>
+              "do: "<singleCommand><newLine>
+              <comleteWhile>
+
+            | <completeIns>
+              <completeOut>
+              <completeIf>
+              "parallel: "<singleCommand><newLine>
+              <comleteWhile>
+
+            | <completeIns>
+              <completeOut>
+              <completeIf>
+              "do: "<commandList>
+              <comleteWhile>
+
+            | <completeIns>
+              <completeOut>
+              <completeIf>
+              "parallel: "<commandList>
+              <comleteWhile>
+
+            | "("<ins>") -> " <singleCommand> " -> " <out><newLine>
+            | "("<ins>") -> " <singleCommand> "<newLine>
+            | <singleCommand> " -> " <out><newLine>
+            | "("<ins>") --> " <out><newLine>
+            | <out> " <-- ("<ins>")"<newLine>
+
+
+<commandList>::= "- "<command>
+               | <commandList><commandList>
+
+<completeVars>::= ""
+                | "vars: "<variableList><newLine>
+
+<completeVerbose>::= ""
+                | "verbose: "<verbosity><newLine>
+
+<completeIns>::= ""
+           | "ins: "<ins><newLine>
+
+<completeOut>::= ""
+           | "out: "<out><newLine>
+
+<completeIf>::= ""
+           | "if: "<condition><newLine>
+
+<completeWhile>::= ""
+           | "While: "<condition><newLine>
+
+<ins> ::= <variableList>
+
+<out> ::= <variableName>
+
+<singleCommand> ::= <cliCommand>
+                  | <jsArrowFunction>
+                  | "{"<jsNormalFunction>"}"
+                  | "["<jsFunctionWithCallback>"]"
+                  | "<"<jsPromise>">"
+
+<variableName> ::= <alpha>
+                 | <alpha><alphaNumeric>
+
+<variableList> ::= <variableName>
+                 | <variableName>","<variableList>
+
+<float> ::= <integer>
+          | <integer>"."<integer>
+
+<newLine> ::= "\n"
+
+<verbosity> ::= "1"
+              | "2"
+              | "3"
+              | "4"
+
+<condition> ::= "true"
+              | "false"
+              | Any JavaScript statement evaluated to either "true" or "false"
+
+<alphanumeric> ::= <alpha><alphanumeric>
+                 | <integer><alphanumeric>
+
+<alpha> ::= <letter><alpha>
+
+<letter> ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m"
+           | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z"
+           | "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M"
+           | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
+
+<integer> ::= <digit>
+            | <digit><integer>
+
+<digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+<cliCommand> ::= Any valid CLI command (e.g: ls, python, java, javac, node)
+
+<jsArrowFunction> ::= Javascript [arrow function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
+
+<jsNormalFunction> ::= Javascript function returning a value
+
+<jsFunctionWithCallback> ::= Javascript function that has "error-first-callback" (i.e: "function (error, value) {/*...*/}") as it's last parameter.
+
+<jsPromise> ::= Javascript promise
+```
 
 ## Default Variables
 There are some default variables in every CHIML script:
