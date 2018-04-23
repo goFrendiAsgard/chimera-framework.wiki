@@ -2,7 +2,7 @@
 
 The only thing that make `CHIML` diferent from `YAML` is you are allowed to write any string after block delimiter (`|` and `>`). Under the hood, this `|someString` will be translated into `"someString"`. If the string contains `"`, it is going to be automatically escaped, so you don't need to worry about it.
 
-The `CHIML-script` should contain a single `rootChain`.
+The `CHIML-script` should contain a single `<program>`.
 
 ## Semantic (Backus Naur Form)
 
@@ -10,6 +10,8 @@ The `CHIML-script` should contain a single `rootChain`.
 <program> ::= <completeVars>
               <completeVerbose>
               <command>
+              <completeCatch>
+              <completeThrow>
 
 <command> ::= <completeIns>
               <completeOut>
@@ -41,9 +43,14 @@ The `CHIML-script` should contain a single `rootChain`.
             | "("<ins>") --> " <out><newLine>
             | <out> " <-- ("<ins>")"<newLine>
 
-
 <commandList>::= "- "<command>
                | <commandList><commandList>
+
+<completeCatch>::= "" 
+                 | "catch: "<condition><newLine>
+
+<completeThrow>::= ""
+                 | "throw: "<string><newLine>
 
 <completeVars>::= ""
                 | "vars: "<variableList><newLine>
@@ -82,8 +89,6 @@ The `CHIML-script` should contain a single `rootChain`.
 <float> ::= <integer>
           | <integer>"."<integer>
 
-<newLine> ::= "\n"
-
 <verbosity> ::= "1"
               | "2"
               | "3"
@@ -93,8 +98,14 @@ The `CHIML-script` should contain a single `rootChain`.
               | "false"
               | Any JavaScript statement evaluated to either "true" or "false"
 
-<alphanumeric> ::= <alpha><alphanumeric>
-                 | <integer><alphanumeric>
+<string> ::= <string><string>
+           | <alphanumeric>
+           | <space>
+           | <symbol>
+
+<alphanumeric> ::= <alphanumeric><alphanumeric>
+                 | <alpha>
+                 | <integer>
 
 <alpha> ::= <letter><alpha>
 
@@ -103,6 +114,14 @@ The `CHIML-script` should contain a single `rootChain`.
            | "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M"
            | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
 
+<space> ::= " "
+
+<newLine> ::= "\n"
+
+<symbol> ::= "|" | " " | "!" | "#" | "$" | "%" | "&" | "(" | ")" | "*" | "+" | "," | "-"
+           | "." | "/" | ":" | ";" | ">" | "=" | "<" | "?" | "@" | "[" | "\" | "]" | "^"
+           | "_" | "`" | "{" | "}" | "~"
+
 <integer> ::= <digit>
             | <digit><integer>
 
@@ -110,9 +129,9 @@ The `CHIML-script` should contain a single `rootChain`.
 
 <cliCommand> ::= Any valid CLI command (e.g: ls, python, java, javac, node)
 
-<jsArrowFunction> ::= Javascript [arrow function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
+<jsArrowFunction> ::= Javascript arrow function (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
 
-<jsNormalFunction> ::= Javascript function returning a value
+<jsNormalFunction> ::= Javascript function returning a value (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions)
 
 <jsFunctionWithCallback> ::= Javascript function that has "error-first-callback" (i.e: "function (error, value) {/*...*/}") as it's last parameter.
 
@@ -130,7 +149,7 @@ There are some default variables in every CHIML script:
 * `_ans`: Default output variable
 
 ## Control Flow
-Every `chain` has some keys including `ins`, `out`, `if`, `do`, and `while`. The control flow of a `chain` is as follow:
+Every `<command>` has some keys including `ins`, `out`, `if`, `do`, and `while`. The control flow of a `chain` is as follow:
 
 ![control](img/control.png)
 
