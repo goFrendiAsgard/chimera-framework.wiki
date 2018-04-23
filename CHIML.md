@@ -37,11 +37,11 @@ The `CHIML-script` should contain a single `<program>`.
               "parallel: "<commandList>
               <comleteWhile>
 
-            | "("<ins>") -> " <singleCommand> " -> " <out><newLine>
-            | "("<ins>") -> " <singleCommand> "<newLine>
-            | <singleCommand> " -> " <out><newLine>
-            | "("<ins>") --> " <out><newLine>
-            | <out> " <-- ("<ins>")"<newLine>
+            | "|("<ins>") -> " <singleCommand> " -> " <out><newLine>
+            | "|("<ins>") -> " <singleCommand> "<newLine>
+            | "|"<singleCommand> " -> " <out><newLine>
+            | "|("<ins>") --> " <out><newLine>
+            | "|"<out> " <-- ("<ins>")"<newLine>
 
 <commandList>::= "- "<command>
                | <commandList><commandList>
