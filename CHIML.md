@@ -192,12 +192,12 @@ do:
   - |(calendar) -> cowsay -> output
 ```
 
-## Run Javascript Function
+## Run Javascript Normal Function
 
 ```yaml
 # filename: add.chiml
 # example: chimera add.chiml 4 5
-do: |(num1, num2) -> {(a, b) => {return a+b}} -> result
+|(num1, num2) -> {(a, b) => {return a+b}}
 ```
 
 ## Run Javascript Function with Callback
@@ -205,5 +205,14 @@ do: |(num1, num2) -> {(a, b) => {return a+b}} -> result
 ```yaml
 # filename: add.chiml
 # example: chimera add.chiml 4 5
-do: |(num1, num2) -> [(a, b, callback) => {callback(null, a+b)}] -> result
+|(num1, num2) -> [(a, b, callback) => {callback(null, a+b)}]
+```
+
+## Run Javascript Promise
+
+```yaml
+# filename: add.chiml
+# example: chimera add.chiml 4 5
+ins: num1, num2
+do: |<new Promise((resolve, reject) => {resolve(num1 + num2)})>
 ```
