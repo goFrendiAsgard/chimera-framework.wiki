@@ -180,7 +180,15 @@ or
 do: |(month, year) -> cal
 ```
 
-## Run Multiple Commands
+or
+
+```yaml
+# filename: cal.chiml
+# example: chimera cal.chiml 3 2018
+|(month, year) -> cal
+```
+
+## Run Multiple Commands (Serial)
 
 ```yaml
 # filename: cowsay-cal.chiml
@@ -190,6 +198,20 @@ out: output
 do:
   - |(month, year) -> cal -> calendar
   - |(calendar) -> cowsay -> output
+```
+
+## Run Multiple Commands (Parallel)
+
+```yaml
+# filename: cal2.chiml
+# example: chimera cal2.chiml 3 4 2018
+ins: month1, month2, year
+out: output
+do:
+  - parallel:
+    - |(month1, year) -> cal -> calendar1
+    - |(month2, year) -> cal -> calendar2
+  - |(calendar1, calendar2) -> {$.concat} -> output
 ```
 
 ## Run Javascript Normal Function
