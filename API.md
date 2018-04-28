@@ -28,8 +28,6 @@ Below are the list of available API
     - `print (value)`
     - `prompt (promptText, callback)`
     - `push (array, value)`
-    - `runChain (chain, callback)`
-    - `runChain (chain, arg1, arg2, arg3,... arg-N, callback)`
     - `split (value, delimiter)`
     - `send (host, chain, callback)`
     - `send (host, chain, arg1, arg2, arg3,... arg-N, callback)`

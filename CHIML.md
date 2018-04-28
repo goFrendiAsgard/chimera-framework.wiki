@@ -13,35 +13,46 @@ The `CHIML-script` should contain a single `<program>`.
               <completeCatch>
               <completeThrow>
 
-<command> ::= <completeIns>
-              <completeOut>
-              <completeIf>
-              "do: "<singleCommand><newLine>
-              <comleteWhile>
+<command> ::= <completeCommand>
+            | <shortCommand>
 
-            | <completeIns>
-              <completeOut>
-              <completeIf>
-              "parallel: "<singleCommand><newLine>
-              <comleteWhile>
+<completeCommand> ::= <completeIns>
+                      <completeOut>
+                      <completeIf>
+                      "do: "<singleCommand><newLine>
+                      <completeWhile>
 
-            | <completeIns>
-              <completeOut>
-              <completeIf>
-              "do: "<commandList>
-              <comleteWhile>
+                    | <completeIns>
+                      <completeOut>
+                      <completeIf>
+                      "parallel: "<singleCommand><newLine>
+                      <completeWhile>
 
-            | <completeIns>
-              <completeOut>
-              <completeIf>
-              "parallel: "<commandList>
-              <comleteWhile>
+                    | <completeIns>
+                      <completeOut>
+                      <completeIf>
+                      "do: "<commandList>
+                      <completeWhile>
 
-            | "|("<ins>") -> " <singleCommand> " -> " <out><newLine>
-            | "|("<ins>") -> " <singleCommand> "<newLine>
-            | "|"<singleCommand> " -> " <out><newLine>
-            | "|("<ins>") --> " <out><newLine>
-            | "|"<out> " <-- ("<ins>")"<newLine>
+                    | <completeIns>
+                      <completeOut>
+                      <completeIf>
+                      "parallel: "<commandList>
+                      <completeWhile>
+
+                    | "map: "<variableName>
+                      "into: "<variableName>
+                      <completeCommand>
+
+                    | "filter: "<variableName>
+                      "into: "<variableName>
+                      <completeCommand>
+
+<shortCommand> ::= "|("<ins>") -> " <singleCommand> " -> " <out><newLine>
+                 | "|("<ins>") -> " <singleCommand> "<newLine>
+                 | "|"<singleCommand> " -> " <out><newLine>
+                 | "|("<ins>") --> " <out><newLine>
+                 | "|"<out> " <-- ("<ins>")"<newLine>
 
 <commandList>::= "- "<command>
                | <commandList><commandList>
@@ -141,12 +152,15 @@ The `CHIML-script` should contain a single `<program>`.
 ## Default Variables
 There are some default variables in every CHIML script:
 
-* `_chain_cwd`: String, current working directory of CHIML script
-* `_process_cwd`: String, current working directory of program that invoike CHIML script
-* `_error`: Boolean, error status
-* `_error_message`: String, error message
-* `_verbose`: Integer, verbosity level
-* `_ans`: Default output variable
+* `_chain_cwd`: String, current working directory of CHIML script.
+* `_process_cwd`: String, current working directory of program that invoike CHIML script.
+* `_error`: Boolean, error status.
+* `_error_message`: String, error message.
+* `_verbose`: Integer, verbosity level, default to `0`.
+* `_ans`: Default output variable.
+* `_runChain (chain, ...ins, callback)`: function to run other chain.
+* `_maps (list, chain, callback)`: function to map an array into a new array. Under the hood, this will process each element in parallel.
+* `_filter (list, chain, callback)`: function to filter an array into a new array. Under the hood, this will process each element in parallel.
 
 ## Control Flow
 Every `<command>` has some keys including `ins`, `out`, `if`, `do`, and `while`. The control flow of a `chain` is as follow:
@@ -237,4 +251,31 @@ do:
 # example: chimera add.chiml 4 5
 ins: num1, num2
 do: |<new Promise((resolve, reject) => {resolve(num1 + num2)})>
+```
+
+## Use Map and Filter
+
+```yaml
+# filename: function.chiml
+# example: chimera functional.chiml
+# expected output: {"map":[2,3,4,5,6,7,8,9,10,11],"filter":[2,4,6,8,10]}
+vars:
+  numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  plus: 1
+  divide: 2
+out: result
+parallel:
+
+  - map: numbers
+    into: result.map
+    do: |(n) -> (x) => {return x+plus} -> y
+
+  - filter: numbers
+    into: result.filter
+    ins: x
+    out: y
+    do:
+      - if: x % divide === 0
+        do: y <-- true
+        else: y <-- false
 ```
