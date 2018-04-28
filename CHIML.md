@@ -256,7 +256,7 @@ do: |<new Promise((resolve, reject) => {resolve(num1 + num2)})>
 ## Use Map and Filter
 
 ```yaml
-# filename: function.chiml
+# filename: functional.chiml
 # example: chimera functional.chiml
 # expected output: {"map":[2,3,4,5,6,7,8,9,10,11],"filter":[2,4,6,8,10]}
 vars:
