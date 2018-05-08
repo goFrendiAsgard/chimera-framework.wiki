@@ -54,32 +54,32 @@ The `CHIML-script` should contain a single `<program>`.
                  | "|("<ins>") --> " <out><newLine>
                  | "|"<out> " <-- ("<ins>")"<newLine>
 
-<commandList>::= "- "<command>
-               | <commandList><commandList>
+<commandList>  ::= "- "<command>
+                 | <commandList><commandList>
 
-<completeCatch>::= "" 
-                 | "catch: "<condition><newLine>
+<completeCatch> ::= "" 
+                  | "catch: "<condition><newLine>
 
-<completeThrow>::= ""
-                 | "throw: "<string><newLine>
+<completeThrow> ::= ""
+                  | "throw: "<string><newLine>
 
-<completeVars>::= ""
-                | "vars: "<variableList><newLine>
+<completeVars>  ::= ""
+                  | "vars: "<variableList><newLine>
 
-<completeVerbose>::= ""
-                | "verbose: "<verbosity><newLine>
+<completeVerbose> ::= ""
+                    | "verbose: "<verbosity><newLine>
 
-<completeIns>::= ""
-               | "ins: "<ins><newLine>
+<completeIns>   ::= ""
+                  | "ins: "<ins><newLine>
 
-<completeOut>::= ""
-               | "out: "<out><newLine>
+<completeOut>   ::= ""
+                  | "out: "<out><newLine>
 
-<completeIf>::= ""
-              | "if: "<condition><newLine>
+<completeIf>    ::= ""
+                  | "if: "<condition><newLine>
 
-<completeWhile>::= ""
-                 | "While: "<condition><newLine>
+<completeWhile> ::= ""
+                  | "While: "<condition><newLine>
 
 <ins> ::= <variableList>
 
