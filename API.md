@@ -20,6 +20,7 @@ Below are the list of available API
     - `assignValue (value1, value2, value3,... value-N)`
     - `concat (string1, string2, string3,... string-N)`
     - `eisn (srcFile, dstFile, command, callback)`: Alias for `chimera.eisn`
+    - `httpRequest (url, callback)`
     - `join (array, delimiter)`
     - `merge (array1, array2)`
     - `mongoExecute (dbConfig, functionName, ...args)`: Alias for `chimera.mongo.execute`

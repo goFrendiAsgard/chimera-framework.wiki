@@ -70,16 +70,16 @@ The `CHIML-script` should contain a single `<program>`.
                 | "verbose: "<verbosity><newLine>
 
 <completeIns>::= ""
-           | "ins: "<ins><newLine>
+               | "ins: "<ins><newLine>
 
 <completeOut>::= ""
-           | "out: "<out><newLine>
+               | "out: "<out><newLine>
 
 <completeIf>::= ""
-           | "if: "<condition><newLine>
+              | "if: "<condition><newLine>
 
 <completeWhile>::= ""
-           | "While: "<condition><newLine>
+                 | "While: "<condition><newLine>
 
 <ins> ::= <variableList>
 
