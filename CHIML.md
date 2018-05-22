@@ -173,7 +173,8 @@ Every `<command>` has some keys including `ins`, `out`, `if`, `do`, and `while`.
 
 ```yaml
 # filename: cal.chiml
-# example: chimera cal.chiml
+# execute: chimera cal.chiml
+# expected output: calendar of current year
 cal
 ```
 
@@ -181,7 +182,8 @@ cal
 
 ```yaml
 # filename: cal.chiml
-# example: chimera cal.chiml 3 2018
+# execute: chimera cal.chiml 3 2018
+# expected output: calendar of March, 2018
 ins: month, year
 do: cal
 ```
@@ -190,7 +192,8 @@ or
 
 ```yaml
 # filename: cal.chiml
-# example: chimera cal.chiml 3 2018
+# execute: chimera cal.chiml 3 2018
+# expected output: calendar of March, 2018
 do: |(month, year) -> cal
 ```
 
@@ -198,7 +201,8 @@ or
 
 ```yaml
 # filename: cal.chiml
-# example: chimera cal.chiml 3 2018
+# execute: chimera cal.chiml 3 2018
+# expected output: calendar of March, 2018
 |(month, year) -> cal
 ```
 
@@ -206,7 +210,8 @@ or
 
 ```yaml
 # filename: cowsay-cal.chiml
-# example: chimera cowsay-cal.chiml 3 2018
+# execute: chimera cowsay-cal.chiml 3 2018
+# expected output: calendar of March, 2018 inside cowsay
 ins: month, year
 out: output
 do:
@@ -218,7 +223,8 @@ do:
 
 ```yaml
 # filename: cal2.chiml
-# example: chimera cal2.chiml 3 4 2018
+# execute: chimera cal2.chiml 3 4 2018
+# expected output: calendar of March, 2018 and April, 2018
 ins: month1, month2, year
 out: output
 do:
@@ -232,7 +238,8 @@ do:
 
 ```yaml
 # filename: add.chiml
-# example: chimera add.chiml 4 5
+# execute: chimera add.chiml 4 5
+# expected output: 9
 |(num1, num2) -> {(a, b) => {return a+b}}
 ```
 
@@ -240,15 +247,17 @@ do:
 
 ```yaml
 # filename: add.chiml
-# example: chimera add.chiml 4 5
-|(num1, num2) -> [(a, b, callback) => {callback(null, a+b)}]
+# execute: chimera add.chiml 4 5
+# expected output: 9
+|(num1, num2) -> [(a, b, callback) => {callback(null, a + b)}]
 ```
 
 ## Run Javascript Promise
 
 ```yaml
 # filename: add.chiml
-# example: chimera add.chiml 4 5
+# execute: chimera add.chiml 4 5
+# expected output: 9
 ins: num1, num2
 do: |<new Promise((resolve, reject) => {resolve(num1 + num2)})>
 ```
@@ -257,7 +266,7 @@ do: |<new Promise((resolve, reject) => {resolve(num1 + num2)})>
 
 ```yaml
 # filename: functional.chiml
-# example: chimera functional.chiml
+# execute: chimera functional.chiml
 # expected output: {"map":[2,3,4,5,6,7,8,9,10,11],"filter":[2,4,6,8,10]}
 vars:
   numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
