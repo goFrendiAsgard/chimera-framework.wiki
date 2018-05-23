@@ -205,6 +205,15 @@ or
 # expected output: calendar of March, 2018
 |(month, year) -> cal
 ```
+or
+
+```yaml
+# filename: cal.chiml
+# execute: chimera cal.chiml 3 2018
+# expected output: calendar of March, 2018
+|(month, year) -> cal -> output
+```
+
 
 ## Run Multiple Commands (Serial)
 
